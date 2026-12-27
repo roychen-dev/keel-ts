@@ -1,0 +1,29 @@
+# Dependencies, build output and tool caches
+node_modules/
+dist/
+coverage/
+.artifacts/
+*.tsbuildinfo
+.cache/
+.vite/
+.vitest/
+.codegraph/
+
+# Local environment and shared examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and runtime traces
+*.log
+*.jsonl
+!tests/fixtures/**/*.jsonl
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
