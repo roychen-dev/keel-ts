@@ -8,6 +8,9 @@
 | Change a public payload | [Contract rules](contracts/README.md) |
 | Change a repository rule | [Guardrails](tests/guardrails/) and the relevant [decision](docs/adr/) |
 
+For the first real feature, replace the `sample-*` workflow and update the package metadata
+and entry points unless the user asks to keep the example.
+
 Write a failing test before changing behavior. Preserve unrelated work.
 Explain non-obvious decisions near the code or in an ADR. Never weaken checks to get a pass.
 

@@ -56,8 +56,9 @@ Add `--trace-file run.jsonl` to append events independently of `--trace`.
 
 ### Replace the example
 
-Replace the [feature](src/features/sample-workflow/), [CLI](src/adapters/sample-cli.ts),
+Replace the `sample-*` [feature](src/features/sample-workflow/), [CLI](src/adapters/sample-cli.ts),
 [schema](contracts/schemas/sample-workflow.schema.json), [unit tests](tests/unit/sample-workflow.test.ts)
-and [output tests](tests/integration/sample-cli.test.ts) together. Update the `cli` script
-in [package.json](package.json) and this section. Everything specific to the example uses
-the `sample-` prefix. Keep the verification tests and [guardrails](tests/guardrails/).
+and [output tests](tests/integration/sample-cli.test.ts) together. In [package.json](package.json),
+set the project's name, version and description. Point `cli` at the new entry point.
+Sync the lockfile and replace this section with the new usage examples. Keep the
+verification tests and [guardrails](tests/guardrails/).
