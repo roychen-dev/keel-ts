@@ -1,7 +1,9 @@
 # Contracts
 
-Update the relevant [schema](schemas/) before changing public payloads or error codes.
-Document migrations for removed or repurposed states and error codes in an [ADR](../docs/adr/TEMPLATE.md).
+Define a schema for public JSON APIs and CLI output consumed by other programs.
+Validate untrusted inputs, including model output, at runtime before acting on them.
+For shared or persisted data, document compatibility expectations. Internal objects usually need only types.
 
-The [contract tests](../tests/integration/) compare exported constants and validate real outputs with Ajv.
-Add a valid example and a counterexample for each new constraint.
+Update the relevant [schema](schemas/) before changing a public payload.
+In [integration tests](../tests/integration/), validate actual outputs with Ajv and include a counterexample.
+Document migrations for removed states or error codes in an [ADR](../docs/adr/TEMPLATE.md).

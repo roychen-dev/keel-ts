@@ -150,7 +150,7 @@ describe("guardrail: architecture and determinism", () => {
   });
 
   const feature = "src/features/orders/run.ts";
-  const adapter = "src/adapters/cli.ts";
+  const adapter = "src/adapters/example.ts";
   const base = "src/foundation/time.ts";
   it.each([
     [base, 'import "./clock.js"', 'import "node:fs"', "inject platform"],

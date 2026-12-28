@@ -45,18 +45,19 @@ Unfiltered verification also fails when Vitest leaves a test file in the selecte
 
 ## Sample workflow
 
-The sample shows how to isolate domain decisions, test state transitions and trace failures.
-
 ```sh
 npm run cli -- --id task-1 --title "Bootstrap repo" --trace
 ```
 
-Use `--trace-file run.jsonl` to append events to a file. Combine it with `--trace`
-to include the same events in the JSON response.
+Read `report.summary` for the displayed result. `ok` indicates accepted input. Check
+`report.snapshot.state` for execution success. Exit 0 means completed, 1 means rejected input
+(no report), and 2 means a failed task with a report. Use `--simulate-failure` to try the latter.
+Add `--trace-file run.jsonl` to append events independently of `--trace`.
 
 ### Replace the example
 
-Replace the [contract](contracts/README.md), [sample feature](src/features/sample-workflow/) and
-[CLI](src/adapters/cli.ts) together with their [fixtures](tests/fixtures/), [unit tests](tests/unit/)
-and workflow-specific [integration tests](tests/integration/). Keep the [verification smoke test](tests/integration/verification.spec.ts)
-and [guardrails](tests/guardrails/) independent of business names.
+Replace the [feature](src/features/sample-workflow/), [CLI](src/adapters/sample-cli.ts),
+[schema](contracts/schemas/sample-workflow.schema.json), [unit tests](tests/unit/sample-workflow.test.ts)
+and [output tests](tests/integration/sample-cli.test.ts) together. Update the `cli` script
+in [package.json](package.json) and this section. Everything specific to the example uses
+the `sample-` prefix. Keep the verification tests and [guardrails](tests/guardrails/).

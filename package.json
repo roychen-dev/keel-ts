@@ -1,6 +1,6 @@
 {
   "name": "keel-ts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "A minimal, agent-native TypeScript foundation.",
@@ -9,12 +9,7 @@
   },
   "scripts": {
     "verify": "node scripts/verify.mjs",
-    "typecheck": "tsc --noEmit",
-    "test:guardrails": "vitest run tests/guardrails",
-    "test:unit": "vitest run tests/unit",
-    "test:integration": "vitest run tests/integration",
-    "test:all": "vitest run",
-    "cli": "tsx src/adapters/cli.ts"
+    "cli": "tsx src/adapters/sample-cli.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

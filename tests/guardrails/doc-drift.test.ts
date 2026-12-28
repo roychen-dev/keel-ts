@@ -68,7 +68,7 @@ describe("guardrail: documentation", () => {
     expect(staleReferences("README.md", "[link](#gone)")).toEqual(["README.md#gone"]);
     expect(staleReferences(file, "[run](../README.md#missing-heading)"))
       .toEqual(["README.md#missing-heading"]);
-    expect(staleReferences(file, "[root](../README.md) `src/` npm run cli")).toEqual([]);
+    expect(staleReferences(file, "[root](../README.md) `src/` npm run verify")).toEqual([]);
     expect(staleReferences(file, "[lost](missing.md) `src/missing.ts` npm run missing"))
       .toEqual(["docs/missing.md", "src/missing.ts", "unknown npm script missing"]);
     expect(staleReferences(file, "npm run verify --silent -- --tier=unit --json")).toEqual([]);

@@ -43,6 +43,43 @@ function testFiles(dir) {
   });
 }
 
+export function assess(report, filter, expected) {
+  const { numTotalTests: total, numPassedTests: passed, numFailedTests: failed } = report;
+  const executed = passed + failed;
+  const skipped = total - executed;
+  const seen = new Set();
+  const failures = [];
+  for (const suite of report.testResults) {
+    if (suite.assertionResults.length || suite.message) seen.add(suite.name);
+    if (suite.message) failures.push({ fullName: suite.name, messages: [suite.message] });
+    for (const test of suite.assertionResults) {
+      if (test.status === "failed") failures.push({ fullName: test.fullName ?? suite.name, messages: test.failureMessages ?? [] });
+    }
+  }
+
+  const errors = [];
+  if (!executed && !failures.length) {
+    errors.push(filter ? `No tests ran for filter '${filter}'. Use a test name or regular expression.` : "No tests ran.");
+  }
+  if (!filter && skipped) {
+    errors.push(`Unexpected skipped tests: ${skipped}.`);
+  }
+  if (!filter) {
+    const missing = expected.filter((path) => !seen.has(path));
+    if (missing.length) errors.push(`Tests not collected: ${missing.join(", ")}`);
+  }
+  return {
+    ok: report.success === true && !failures.length && failed === 0 && !errors.length,
+    tests: { total, executed, skipped, passed, failed, failures },
+    error: errors.length ? errors.join("\n") : undefined
+  };
+}
+
+export function verdict(tier, filter, steps) {
+  const ok = steps.every((step) => step.ok);
+  return { ok, complete: ok && tier === "all" && !filter };
+}
+
 function checkTests(tier, filter, reportPath) {
   const args = [vitest, "run", "--reporter=json", `--outputFile=${reportPath}`];
   if (tier !== "all") args.push(...tiers[tier]);
@@ -50,32 +87,10 @@ function checkTests(tier, filter, reportPath) {
   const step = run(`tests:${tier}`, args);
   try {
     const report = JSON.parse(readFileSync(reportPath, "utf8"));
-    const { numTotalTests: total, numPassedTests: passed, numFailedTests: failed } = report;
-    const executed = passed + failed;
-    const skipped = total - executed;
-    const seen = new Set();
-    const failures = [];
-    for (const suite of report.testResults) {
-      if (suite.assertionResults.length || suite.message) seen.add(fileKey(suite.name));
-      if (suite.message) failures.push({ fullName: suite.name, messages: [suite.message] });
-      for (const test of suite.assertionResults) {
-        if (test.status === "failed") failures.push({ fullName: test.fullName, messages: test.failureMessages });
-      }
-    }
-    step.tests = { total, executed, skipped, passed, failed, failures };
-    const errors = [];
-    if (!executed && !failures.length) {
-      errors.push(filter ? `No tests ran for filter '${filter}'. Use a test name or regular expression.` : "No tests ran.");
-    }
-    if (!filter && skipped) {
-      errors.push(`Unexpected skipped tests: ${skipped}.`);
-    }
-    if (!filter) {
-      const missing = tiers[tier].flatMap(testFiles).filter((path) => !seen.has(fileKey(path)));
-      if (missing.length) errors.push(`Tests not collected: ${missing.join(", ")}`);
-    }
-    if (errors.length) step.error = errors.join("\n");
-    step.ok = step.ok && report.success === true && !failures.length && failed === 0 && !step.error;
+    const expected = filter ? [] : tiers[tier].flatMap(testFiles).map(fileKey);
+    for (const suite of report.testResults) suite.name = fileKey(suite.name);
+    const result = assess(report, filter, expected);
+    return { ...step, ...result, ok: step.ok && result.ok };
   } catch (error) {
     step.ok = false;
     step.error = `Cannot verify the Vitest report: ${error.message}`;
@@ -97,9 +112,8 @@ function verify(tier, filter) {
     if (["arch", "fast", "all"].includes(tier)) steps.push(run("L0:typecheck", [tsc, "--noEmit"]));
     const tests = checkTests(tier, filter, join(temp, "vitest.json"));
     steps.push(tests);
-    const ok = steps.every((step) => step.ok);
     return {
-      ok, complete: ok && tier === "all" && !filter, tier, filter,
+      ...verdict(tier, filter, steps), tier, filter,
       durationMs: Date.now() - start, steps, error: tests.error
     };
   } finally {

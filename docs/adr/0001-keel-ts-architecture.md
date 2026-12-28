@@ -30,3 +30,11 @@ It runs on Node.js so contributors and CI can use the same command without insta
   files on disk and check TypeScript inputs independently of the compiler's exit code.
 - **Keep failures actionable.** JSON reporters can omit assertion diffs. Include the offending
   path, line and rule in guardrail messages so a fresh agent can find the problem.
+
+## v1.1 sample migration
+
+The sample demonstrates one run from input to a final report. Replace the old workflow service,
+cancellation API and transition helpers with `runTask` for this linear case. Applications needing
+resumable or cancelled tasks should keep their own lifecycle model. The sample CLI schema now
+covers the envelope, including a display summary, and only exposes completed or failed snapshots.
+Validation errors have no report. Transition-only error codes no longer apply.
