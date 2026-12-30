@@ -1,9 +1,14 @@
 {
   "name": "keel-ts",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
-  "description": "A minimal, agent-native TypeScript foundation.",
+  "description": "A minimal TypeScript starter for AI coding agents with strict types and verifiable test runs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roychen-dev/keel-ts.git"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
